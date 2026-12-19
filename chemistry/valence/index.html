@@ -1,0 +1,228 @@
+<!doctype html>
+<html lang="ru">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Составление химических формул по валентности</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#f7f7ef;color:#192e38;font:17px/1.48 -apple-system,BlinkMacSystemFont,"Segoe UI",Arial,sans-serif}
+header{background:#fffef9;border-bottom:1px solid #d9ded7}
+nav,main{width:min(960px,92%);margin:auto}
+nav,.brand,.actions,.top,.meter{display:flex;align-items:center;gap:12px}
+nav,.top{justify-content:space-between}
+nav{height:78px}
+.brand{font-weight:800;font-size:24px;letter-spacing:-1px}
+.meter{font-size:14px;font-weight:600}
+progress{appearance:none;border:none;width:135px;height:9px;border-radius:10px;background:#e4e9e4;overflow:hidden;accent-color:#008575}
+progress::-webkit-progress-bar{background:#e4e9e4}progress::-webkit-progress-value{background:#008575}
+main{padding:28px 0 50px}
+.hero{position:relative;display:flex;align-items:center;min-height:205px;margin-bottom:22px}
+h1,h2,p{margin:0}
+h1{font-size:clamp(32px,4.2vw,49px);line-height:1.09;letter-spacing:-.045em;max-width:660px}
+.art{width:31%;margin-left:auto;flex-shrink:0}
+.tag{color:#007566;font-weight:750;letter-spacing:1.5px;text-transform:uppercase;font-size:13px;margin-bottom:12px}
+.card,dialog{background:white;border:1px solid #d6ddd6;border-radius:24px;padding:30px 36px;box-shadow:0 4px 0 #1c39320b;color:inherit}
+h2{font-size:27px;line-height:1.2;letter-spacing:-.6px}
+.badge{background:#fff0d9;color:#934605;border-radius:20px;padding:6px 14px;font-size:14px;font-weight:650}
+ol{list-style:none;padding:0;counter-reset:step;margin:17px 0 0}
+li{display:grid;grid-template-columns:36px 1fr 32%;gap:14px;align-items:center;padding:15px 0;border-top:1px solid #e7ebe7}
+li:before{counter-increment:step;content:counter(step);border-radius:50%;background:#dcf4ea;color:#006e61;text-align:center;font-weight:bold;line-height:36px}
+li b{color:#006f63;background:#f1f9f6;border-radius:12px;padding:9px;text-align:center;font-size:19px}
+.atom{display:inline-flex;flex-direction:column;align-items:center;vertical-align:middle;line-height:1.1}
+.atom small{font-size:.56em;color:#008071;margin-bottom:.2em}
+.actions{margin-top:22px;flex-wrap:wrap;justify-content:flex-end}
+button,input,select{font:inherit;color:inherit;border-radius:12px;border:1px solid #bbcfc8;padding:11px 16px;background:white}
+button,select,label{cursor:pointer}
+button{font-weight:650}
+button:hover,label:hover{background:#f0f9f6}
+.primary{background:#00786a;color:white;border:none;padding:15px 26px;box-shadow:0 3px #005a50}
+.primary:hover{background:#006b5e}
+:focus-visible{outline:3px solid #fca343;outline-offset:3px}
+.lesson{margin:10px 0 22px}
+p{margin-top:14px}
+.muted{color:#53666c;font-size:15px}
+.formula{text-align:center;font-weight:650;font-size:64px;padding:32px 0 44px;background:#f3faf7;border-radius:18px;margin-top:22px}
+input[type=text]{width:58px;text-align:center;padding:9px 0;border:2px solid #91bcb4;font-size:22px}
+.formula input{vertical-align:bottom;transform:translateY(16px);margin:0 10px 0 3px}
+label{display:flex;gap:14px;align-items:center;border:1px solid #dae3df;border-radius:12px;margin:10px 0;padding:12px}
+label:has(:checked){border-color:#008575;background:#eaf8f4}
+input[type=checkbox]{accent-color:#00786a;width:21px;height:21px;flex-shrink:0}
+.row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0}
+details{margin-top:22px;padding:13px 16px;background:#fff6e5;border-radius:12px}
+summary{cursor:pointer;font-weight:600;color:#814308}
+#feedback{color:#ab4111;font-weight:600}
+#feedback.good{color:#007265}
+dialog{width:min(920px,95%)}
+dialog::backdrop{background:#162e3970}
+[hidden]{display:none!important}
+@media(max-width:720px){
+body{font-size:16px}.card,dialog{padding:20px 16px}nav{height:65px}progress{width:60px}.meter{gap:6px;font-size:12px}
+.hero{min-height:0;margin-bottom:24px}.art{position:absolute;right:0;top:-19px;width:96px}.hero .tag{margin-bottom:28px}
+.top{flex-wrap:wrap}h2{font-size:23px}
+li{grid-template-columns:32px 1fr;gap:10px}li b{grid-column:2;font-size:17px}li:before{line-height:32px}
+.actions .primary{width:100%}.row{flex-wrap:wrap}.formula{font-size:46px}.formula input{width:44px;margin-right:4px}
+}
+</style>
+<header><nav><div class="brand"><svg width="39" height="39" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#00786a"/><g stroke="white" stroke-width="2" fill="none" transform="translate(20 20)"><ellipse rx="15" ry="6" transform="rotate(45)"/><ellipse rx="15" ry="6" transform="rotate(-45)"/><circle r="2" fill="#ffc55e" stroke="none"/></g></svg>Химия</div><div class="meter"><span id="score"></span><progress aria-label="Решено"></progress></div></nav></header>
+<main></main>
+<dialog><div class="top"><h2>Памятка</h2><button onclick="this.closest('dialog').close()">Закрыть</button></div><div id="reference"></div></dialog>
+<template id="hero">
+<div class="hero"><div><div class="tag">Интерактивный учебник</div><h1>Составление химических формул по валентности</h1></div>
+<svg class="art" aria-hidden="true" viewBox="0 0 300 210">
+<defs><pattern id="grid" width="19" height="19" patternUnits="userSpaceOnUse"><path d="M19 0H0V19" stroke="#b8d8cb" fill="none"/></pattern></defs>
+<ellipse cx="155" cy="112" rx="136" ry="94" fill="url(#grid)"/>
+<ellipse cx="163" cy="190" rx="94" ry="9" fill="#c6e6db"/>
+<g stroke="#19343e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
+<g transform="rotate(12 154 120)"><path d="M130 42V84L79 163Q68 184 92 184H213Q236 184 225 163L174 84V42Z" fill="#fffef7"/>
+<path d="M111 124Q132 110 153 122T194 122L221 165Q230 180 211 180H93Q76 180 84 165Z" fill="#ffac47" stroke="none"/>
+<path d="M111 123Q132 110 153 122T194 122" fill="none" stroke-width="3"/>
+<rect x="121" y="30" width="62" height="15" rx="7" fill="#a9ecdb"/>
+<path d="M131 93L117 114M109 128L91 157" stroke="white" stroke-width="7"/>
+<path d="M179 145h12m-12 12h20m-20 12h12" stroke-width="3"/>
+<g fill="#fff5c8" stroke="none"><circle cx="130" cy="151" r="7"/><circle cx="146" cy="135" r="4"/><circle cx="159" cy="162" r="4"/></g></g>
+<g fill="#69d7ba" stroke-width="3"><circle cx="149" cy="12" r="8"/><circle cx="132" cy="36" r="5"/><circle cx="151" cy="90" r="7"/>
+<path d="M28 100L58 72L90 86M58 72L50 41"/><circle cx="28" cy="100" r="9"/><circle cx="58" cy="72" r="14"/><circle cx="90" cy="86" r="9" fill="#ffb653"/><circle cx="50" cy="41" r="8" fill="white"/>
+<path fill="#ffd265" d="M248 43Q250 65 269 65Q250 68 248 87Q245 68 227 65Q245 63 248 43Z"/>
+<path d="M42 141v20m-10-10h20m209-28v14m-7-7h14"/></g></g></svg></div>
+</template>
+<script>
+const $=s=>document.querySelector(s), main=$('main')
+const guide=`<div class="top"><h2>Как составить формулу?</h2><span class="badge">Пример · нитрид магния</span></div>
+<ol>
+<li>Запиши символы элементов. Над каждым укажи его валентность.<b><span class="atom"><small>II</small>Mg</span>　<span class="atom"><small>III</small>N</span></b></li>
+<li>Найди наименьшее общее кратное (НОК) валентностей. Это наименьшее положительное число, которое делится на обе без остатка.<b>НОК (2, 3) = 6</b></li>
+<li>Раздели НОК на валентность каждого элемента. Так получишь индексы.<b>Mg → 6 ÷ 2 = 3<br>N → 6 ÷ 3 = 2</b></li>
+<li>Запиши индексы справа внизу от символов элементов. Индекс 1 не пишут.<b style="font-size:26px">Mg₃N₂</b></li>
+<li>Проверь формулу. Произведения валентностей на индексы должны совпадать, а индексы нельзя сократить.<b>2 × 3 = 3 × 2 = 6</b></li>
+</ol>`
+$('#reference').innerHTML=guide
+const roman=['','I','II','III','IV','V','VI','VII','VIII']
+const tasks=[]
+function add(title,html,answer,hint,part=0){tasks.push({title,html,answer,hint,part})}
+const field=name=>`<input type="text" inputmode="numeric" maxlength="2" aria-label="${name}" autocomplete="off" placeholder="?">`
+const atom=(s,v)=>`<span class="atom"><small>${roman[v]}</small>${s}</span>${field('Индекс '+s)}`
+for(const [a,x,b,y,title] of [
+['Al',3,'O',2,'Оксид алюминия'],['P',5,'O',2,'Оксид фосфора(V)'],['Mn',7,'O',2,'Оксид марганца(VII)'],['Fe',3,'O',2,'Оксид железа(III)'],['Na',1,'S',2,'Сульфид натрия'],['Zn',2,'Cl',1,'Хлорид цинка'],['Ca',2,'H',1,'Гидрид кальция'],['Fe',3,'Br',1,'Бромид железа(III)'],['Ag',1,'I',1,'Иодид серебра'],['Al',3,'N',3,'Нитрид алюминия'],['K',1,'O',2,'Оксид калия'],['C',4,'O',2,'Оксид углерода(IV)']]){
+ let n=x
+ while(n%y)n+=x
+ add(title,`<p>Введи оба индекса. Если индекс равен 1, введи 1. В готовой формуле единица исчезнет.</p><div class="formula">${atom(a,x)}${atom(b,y)}</div>`,[n/x,n/y],`Найди первое общее число в таблицах умножения на ${x} и на ${y}. Раздели его сначала на ${x}, затем на ${y}.`)
+}
+const checks=items=>items.map(t=>`<label><input type="checkbox">${t}</label>`).join('')
+const row=(t,c)=>`<div class="row"><span>${t}</span>${c}</div>`
+const select=(name,options)=>`<select aria-label="${name}"><option value="">Выбери</option>${options.map(o=>`<option>${o}</option>`).join('')}</select>`
+add('Выбери ложные утверждения',checks([
+'Валентность является для всех химических элементов величиной постоянной.',
+'Валентность химических элементов может быть как дробным числом, так и целым.',
+'При составлении химических формул значением валентности можно пренебречь.',
+'Валентность показывает, сколько одновалентных атомов может присоединить к себе атом.',
+'Валентность водорода принята за единицу валентности.',
+'Валентность кислорода равна двум.']),[true,true,true,false,false,false],'Вспомни, что означает валентность и какие валентности встречались у железа и марганца.',1)
+add('Восстанови порядок действий','<p>Поставь у каждого действия его номер от 1 до 5.</p>'+[
+'Записать химическую формулу','Определить индексы','Записать символы химических элементов','Найти общее число валентностей','Над символом каждого элемента поставить значение валентности'].map(t=>row(t,select(t,[1,2,3,4,5]))).join(''),[5,4,1,3,2],'Подумай, какие данные нужны для вычисления индексов.',2)
+for(const [text,names,values] of [
+['Основная часть кварца — оксид кремния SiO₂.',['кремния'],[4]],
+['Минерал флюорит — это фторид кальция CaF₂.',['кальция','фтора'],[2,1]],
+['Галит, или каменная соль, — это хлорид натрия NaCl.',['натрия','хлора'],[1,1]],
+['Минерал касситерит представляет собой оксид олова SnO₂.',['олова'],[4]]]){
+ add('Впиши валентность цифрами','<p>'+text+'</p>'+names.map(n=>row('Валентность '+n,field(n))).join(''),values,'Вспомни постоянную валентность одного из элементов. Сравни произведения валентностей на индексы.',3)
+}
+add('Установи соответствие','<p>Для каждой пары валентностей выбери подходящую группу формул.</p>'+['I и II','IV и II','II и II','VI и II'].map(v=>row(v,select(v,['AlN, KCl','SnO₂, CO₂','OsO₄, CH₄','CaO, NO','H₂S, Na₂O','SO₃, CrO₃']))).join(''),['H₂S, Na₂O','SnO₂, CO₂','CaO, NO','SO₃, CrO₃'],'Проверь обе формулы в группе. Порядок валентностей соответствует порядку элементов.',4)
+add('Выбери формулы с ошибками','<p>Считай соединения с кислородом обычными оксидами. Выбирай простейшее соотношение индексов.</p>'+checks(['BaO₂','Al₂O₃','Cr₂O₄','K₂O','AlF₃','CaH₂']),[true,false,true,false,false,false],'Проверь валентности и посмотри, можно ли сократить оба индекса на одно число.',5)
+for(const [name,value] of [['алюминия с серой (II)','Al₂S₃'],['серы (VI) со фтором','SF₆'],['марганца (II) с кислородом','MnO'],['марганца (IV) с кислородом','MnO₂'],['марганца (VII) с кислородом','Mn₂O₇']]){
+ add('Заполни пропуск',row('Химическая формула соединения '+name,select(name,['Al₂S₃','SF₆','MnO','MnO₂','Mn₂O₇','SF₄','MnS'])),[value],'Найди символы обоих элементов и проверь соотношение индексов по памятке.',6)
+}
+const total=tasks.length
+$('progress').max=total
+let state
+function reset(){
+ state={queue:tasks.map((_,i)=>i),missed:[],tries:0,stage:'intro'}
+ render()
+}
+function save(){
+ try{localStorage.setItem('valency1',JSON.stringify(state))}catch{}
+}
+function render(){
+ const {stage,queue,missed,tries}=state
+ const done=total-queue.length-missed.length
+ $('progress').value=done
+ $('#score').textContent='Решено '+done+' из '+total
+ save()
+ window.scrollTo(0,0)
+ if(stage==='intro'){
+ main.innerHTML=$('#hero').innerHTML+'<section class="card">'+guide+'</section><div class="actions"><button class="primary" onclick="start()">Начать практику　→</button></div>'
+ return
+ }
+ if(stage==='pause'||stage==='done'){
+ main.innerHTML=$('#hero').innerHTML+`<section class="card"><h2>${stage==='done'?'Все задания решены!':'Работа над ошибками'}</h2><p>${stage==='done'?'Практика завершена. Пропущенных заданий не осталось.':'Осталось решить заданий: '+queue.length+'. Повторяй их, пока каждое не получится.'}</p><div class="actions"><button class="primary" onclick="${stage==='done'?'reset()':'start()'}">${stage==='done'?'Пройти ещё раз':'Повторить задания　→'}</button></div></section>`
+ return
+ }
+ const id=queue[0],t=tasks[id]
+ main.innerHTML=`<div class="top lesson"><strong>${stage==='review'?'Работа над ошибками · осталось '+queue.length:'Задание '+(id+1)+' из '+total}</strong><button onclick="$('dialog').showModal()">Памятка</button></div>
+ <form class="card"><div class="tag">${t.part?'Рабочий лист · часть '+t.part+' из 6':'Практика · индексы'}</div><h2>${t.title}</h2>
+ ${t.html}
+ <details><summary>Подсказка</summary><p>${t.hint}</p></details>
+ <p role="status" id="feedback"></p>
+ <div class="actions"><button type="button" id="skip" onclick="advance(false)" hidden>Пропустить</button><button class="primary">Проверить</button></div></form>`
+ const inputs=[...main.querySelectorAll('input,select')]
+ const message=$('#feedback')
+ function showSkip(){
+ $('#skip').hidden=state.tries<3||(stage==='review'&&queue.length===1)
+ }
+ showSkip()
+ let correct=false
+ $('form').onsubmit=e=>{
+ e.preventDefault()
+ if(correct)return render()
+ const values=inputs.map(i=>i.type==='checkbox'?i.checked:i.value.trim())
+ if(values.includes('')||values.every(v=>v===false)){
+ message.textContent='Заполни все поля или отметь варианты ответа.'
+ return
+ }
+ if(!values.every((v,i)=>String(v)===String(t.answer[i]))){
+ state.tries++
+ save()
+ message.textContent='Пока неверно. Попробуй ещё раз. Попыток: '+state.tries
+ showSkip()
+ return
+ }
+ correct=true
+ advance(true)
+ save()
+ $('progress').value=done+1
+ $('#score').textContent='Решено '+(done+1)+' из '+total
+ inputs.forEach(i=>i.disabled=true)
+ if(!t.part) inputs.forEach(i=>{
+ const sub=document.createElement('sub')
+ sub.textContent=i.value.trim()==='1'?'':i.value.trim()
+ i.replaceWith(sub)
+ })
+ message.className='good'
+ message.textContent='Верно!'
+ $('#skip').hidden=true
+ $('.primary').textContent='Дальше　→'
+ $('.primary').focus()
+ }
+}
+function start(){
+ state.stage=state.stage==='intro'?'practice':'review'
+ render()
+}
+function advance(solved){
+ const id=state.queue.shift()
+ if(!solved){
+ if(state.stage==='review')state.queue.push(id)
+ else state.missed.push(id)
+ }
+ state.tries=0
+ if(!state.queue.length){
+ state.queue=state.missed
+ state.missed=[]
+ state.stage=state.queue.length?'pause':'done'
+ }
+ if(!solved)render()
+}
+try{state=JSON.parse(localStorage.getItem('valency1'))}catch{}
+if(state)render()
+else reset()
+</script>
+</html>
