@@ -35,8 +35,8 @@ button,input,select{font:inherit;color:inherit;border-radius:12px;border:1px sol
 button,select,label{cursor:pointer}
 button{font-weight:650}
 button:hover,label:hover{background:#f0f9f6}
-.primary{background:#00786a;color:white;border:none;padding:15px 26px;box-shadow:0 3px #005a50}
-.primary:hover{background:#006b5e}
+.hint,.primary{background:#00786a;color:white;border:none;padding:15px 26px;box-shadow:0 3px #005a50}
+.hint:hover,.primary:hover{background:#006b5e}
 :focus-visible{outline:3px solid #fca343;outline-offset:3px}
 .lesson{margin:10px 0 22px}
 p{margin-top:14px}
@@ -48,8 +48,8 @@ label{display:flex;gap:14px;align-items:center;border:1px solid #dae3df;border-r
 label:has(:checked){border-color:#008575;background:#eaf8f4}
 input[type=checkbox]{accent-color:#00786a;width:21px;height:21px;flex-shrink:0}
 .row{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:14px 0}
-details{margin-top:22px;padding:13px 16px;background:#fff6e5;border-radius:12px}
-summary{cursor:pointer;font-weight:600;color:#814308}
+#hint{width:min(450px,92%)}
+#hint p{line-height:1.6}
 #feedback{color:#ab4111;font-weight:600}
 #feedback.good{color:#007265}
 dialog{width:min(920px,95%)}
@@ -60,12 +60,17 @@ body{font-size:16px}.card,dialog{padding:20px 16px}nav{height:65px}progress{widt
 .hero{min-height:0;margin-bottom:24px}.art{position:absolute;right:0;top:-19px;width:96px}.hero .tag{margin-bottom:28px}
 .top{flex-wrap:wrap}h2{font-size:23px}
 li{grid-template-columns:32px 1fr;gap:10px}li b{grid-column:2;font-size:17px}li:before{line-height:32px}
-.actions .primary{width:100%}.row{flex-wrap:wrap}.formula{font-size:46px}.formula input{width:44px;margin-right:4px}
+.actions .primary,.actions .hint{flex:1;padding-inline:10px}#skip{width:100%}.row{flex-wrap:wrap}.formula{font-size:46px}.formula input{width:44px;margin-right:4px}
 }
 </style>
 <header><nav><div class="brand"><svg width="39" height="39" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#00786a"/><g stroke="white" stroke-width="2" fill="none" transform="translate(20 20)"><ellipse rx="15" ry="6" transform="rotate(45)"/><ellipse rx="15" ry="6" transform="rotate(-45)"/><circle r="2" fill="#ffc55e" stroke="none"/></g></svg>Химия</div><div class="meter"><span id="score"></span><progress aria-label="Решено"></progress></div></nav></header>
 <main></main>
-<dialog><div class="top"><h2>Памятка</h2><button onclick="this.closest('dialog').close()">Закрыть</button></div><div id="reference"></div></dialog>
+<dialog id="guide"><div class="top"><h2>Памятка</h2><button onclick="this.closest('dialog').close()">Закрыть</button></div><div id="reference"></div></dialog>
+<dialog id="hint" aria-labelledby="hintTitle" aria-describedby="hintText">
+<h2 id="hintTitle">Подсказка</h2>
+<p id="hintText"></p>
+<div class="actions"><button class="hint" autofocus onclick="this.closest('dialog').close()">Понятно</button></div>
+</dialog>
 <template id="hero">
 <div class="hero"><div><div class="tag">Интерактивный учебник</div><h1>Составление химических формул по валентности</h1></div>
 <svg class="art" aria-hidden="true" viewBox="0 0 300 210">
@@ -157,12 +162,12 @@ function render(){
  return
  }
  const id=queue[0],t=tasks[id]
- main.innerHTML=`<div class="top lesson"><strong>${stage==='review'?'Работа над ошибками · осталось '+queue.length:'Задание '+(id+1)+' из '+total}</strong><button onclick="$('dialog').showModal()">Памятка</button></div>
+ main.innerHTML=`<div class="top lesson"><strong>${stage==='review'?'Работа над ошибками · осталось '+queue.length:'Задание '+(id+1)+' из '+total}</strong><button onclick="$('#guide').showModal()">Памятка</button></div>
  <form class="card"><div class="tag">${t.part?'Рабочий лист · часть '+t.part+' из 6':'Практика · индексы'}</div><h2>${t.title}</h2>
  ${t.html}
- <details><summary>Подсказка</summary><p>${t.hint}</p></details>
  <p role="status" id="feedback"></p>
- <div class="actions"><button type="button" id="skip" onclick="advance(false)" hidden>Пропустить</button><button class="primary">Проверить</button></div></form>`
+ <div class="actions"><button type="button" id="skip" onclick="advance(false)" hidden>Пропустить</button><button type="button" class="hint" id="showHint" aria-haspopup="dialog" aria-controls="hint" onclick="$('#hint').showModal()">Подсказка</button><button class="primary">Проверить</button></div></form>`
+ $('#hintText').textContent=t.hint
  const inputs=[...main.querySelectorAll('input,select')]
  const message=$('#feedback')
  function showSkip(){
@@ -199,6 +204,7 @@ function render(){
  message.className='good'
  message.textContent='Верно!'
  $('#skip').hidden=true
+ $('#showHint').hidden=true
  $('.primary').textContent='Дальше　→'
  $('.primary').focus()
  }
