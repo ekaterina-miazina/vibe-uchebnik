@@ -58,7 +58,7 @@ dialog::backdrop{background:#162e3970}
 @media(max-width:720px){
 body{font-size:16px}.card,dialog{padding:20px 16px}nav{height:65px}progress{width:60px}.meter{gap:6px;font-size:12px}
 .hero{min-height:0;margin-bottom:24px}.art{position:absolute;right:0;top:-19px;width:96px}.hero .tag{margin-bottom:28px}
-.top{flex-wrap:wrap}h2{font-size:23px}
+.top{flex-wrap:wrap}.lesson strong{order:3;width:100%;text-align:center}h2{font-size:23px}
 li{grid-template-columns:32px 1fr;gap:10px}li b{grid-column:2;font-size:17px}li:before{line-height:32px}
 .actions .primary,.actions .hint{flex:1;padding-inline:10px}#skip{width:100%}.row{flex-wrap:wrap}.formula{font-size:46px}.formula input{width:44px;margin-right:4px}
 }
@@ -139,12 +139,23 @@ for(const [name,value] of [['алюминия с серой (II)','Al₂S₃'],[
 const total=tasks.length
 $('progress').max=total
 let state
+let steps=[]
+const backButton='<button type="button" id="back" onclick="goBack()">← Назад</button>'
+function goBack(){
+ if(!steps.length)return
+ state=steps.pop()
+ render()
+}
+function remember(){
+ steps.push(structuredClone(state))
+}
 function reset(){
+ steps=[]
  state={queue:tasks.map((_,i)=>i),missed:[],tries:0,stage:'intro'}
  render()
 }
 function save(){
- try{localStorage.setItem('valency1',JSON.stringify(state))}catch{}
+ try{sessionStorage.setItem('valency2',JSON.stringify({state,steps,total}))}catch{}
 }
 function render(){
  const {stage,queue,missed,tries}=state
@@ -158,17 +169,26 @@ function render(){
  return
  }
  if(stage==='pause'||stage==='done'){
- main.innerHTML=$('#hero').innerHTML+`<section class="card"><h2>${stage==='done'?'Все задания решены!':'Работа над ошибками'}</h2><p>${stage==='done'?'Практика завершена. Пропущенных заданий не осталось.':'Осталось решить заданий: '+queue.length+'. Повторяй их, пока каждое не получится.'}</p><div class="actions"><button class="primary" onclick="${stage==='done'?'reset()':'start()'}">${stage==='done'?'Пройти ещё раз':'Повторить задания　→'}</button></div></section>`
+ main.innerHTML=$('#hero').innerHTML+`<section class="card"><h2>${stage==='done'?'Все задания решены!':'Работа над ошибками'}</h2><p>${stage==='done'?'Практика завершена. Пропущенных заданий не осталось.':'Осталось решить заданий: '+queue.length+'. Повторяй их, пока каждое не получится.'}</p><div class="actions">${backButton}<button class="primary" onclick="${stage==='done'?'reset()':'start()'}">${stage==='done'?'Пройти ещё раз':'Повторить задания　→'}</button></div></section>`
  return
  }
  const id=queue[0],t=tasks[id]
- main.innerHTML=`<div class="top lesson"><strong>${stage==='review'?'Работа над ошибками · осталось '+queue.length:'Задание '+(id+1)+' из '+total}</strong><button onclick="$('#guide').showModal()">Памятка</button></div>
+ main.innerHTML=`<div class="top lesson">${backButton}<strong>${stage==='review'?'Работа над ошибками · осталось '+queue.length:'Задание '+(id+1)+' из '+total}</strong><button onclick="$('#guide').showModal()">Памятка</button></div>
  <form class="card"><div class="tag">${t.part?'Рабочий лист · часть '+t.part+' из 6':'Практика · индексы'}</div><h2>${t.title}</h2>
  ${t.html}
  <p role="status" id="feedback"></p>
  <div class="actions"><button type="button" id="skip" onclick="advance(false)" hidden>Пропустить</button><button type="button" class="hint" id="showHint" aria-haspopup="dialog" aria-controls="hint" onclick="$('#hint').showModal()">Подсказка</button><button class="primary">Проверить</button></div></form>`
  $('#hintText').textContent=t.hint
  const inputs=[...main.querySelectorAll('input,select')]
+ inputs.forEach((input,i)=>{
+ const key=input.type==='checkbox'?'checked':'value'
+ if(state.draft?.[i]!=null) input[key]=state.draft[i]
+ input.oninput=()=>{
+ state.draft ??= []
+ state.draft[i]=input[key]
+ save()
+ }
+ })
  const message=$('#feedback')
  function showSkip(){
  $('#skip').hidden=state.tries<3||(stage==='review'&&queue.length===1)
@@ -210,10 +230,13 @@ function render(){
  }
 }
 function start(){
+ remember()
  state.stage=state.stage==='intro'?'practice':'review'
  render()
 }
 function advance(solved){
+ remember()
+ delete state.draft
  const id=state.queue.shift()
  if(!solved){
  if(state.stage==='review')state.queue.push(id)
@@ -227,8 +250,18 @@ function advance(solved){
  }
  if(!solved)render()
 }
-try{state=JSON.parse(localStorage.getItem('valency1'))}catch{}
+try{
+ localStorage.removeItem('valency1')
+}catch{}
+try{
+ const saved=JSON.parse(sessionStorage.getItem('valency2'))
+ if(saved?.total===total){
+ state=saved.state
+ steps=saved.steps
+ }
+}catch{}
 if(state)render()
 else reset()
 </script>
+<script data-updates src="../../updates.js"></script>
 </html>
