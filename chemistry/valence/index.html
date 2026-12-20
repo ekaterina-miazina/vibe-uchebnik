@@ -65,6 +65,79 @@ body{font-size:16px}.card,dialog{padding:20px 16px}nav{height:65px}progress{widt
 li{grid-template-columns:32px 1fr;gap:10px}li b{grid-column:2;font-size:17px}li:before{line-height:32px}
 .actions .primary,.actions .hint{flex:1;padding-inline:10px}#skip{width:100%}.row{flex-wrap:wrap}.formula{font-size:46px}.formula input{width:44px;margin-right:4px}
 }
+.hedge{display:block;width:100%;overflow:visible}
+.buddy,.head,.eyes,.paw,.glints,.bubbles{transform-box:fill-box;transform-origin:center}
+.buddy{animation:breathe 3.4s ease-in-out infinite;transform-origin:bottom}
+.eyes{animation:blink 4s infinite}
+.paw{animation:wave 4.8s ease-in-out infinite;transform-origin:right bottom}
+.glints{animation:shine 2.4s ease-in-out infinite}
+.bubbles{animation:rise 2.6s infinite}
+.happyEyes,.oops,.win .eyes,.retry .smile{display:none}
+.win .happyEyes,.retry .oops{display:inline}
+.win .buddy{animation:jump .65s ease-out 2}
+.retry .head{animation:tilt .7s ease-in-out}
+.retry .paw{animation:none}
+.coach{display:flex;align-items:center;gap:16px;margin-top:14px}
+.coach .hedge{width:110px;flex:none}
+#feedback{position:relative;border-radius:18px;background:#fff1dd;padding:13px 18px;margin:0;font-size:16px}
+#feedback:before{content:"";position:absolute;left:-9px;top:calc(50% - 10px);border:10px solid transparent;border-left:0;border-right-color:#fff1dd}
+#feedback.ready,#feedback.good{background:#e0f8ee;color:#006458}
+#feedback.ready:before,#feedback.good:before{border-right-color:#e0f8ee}
+.coach+.actions{margin-top:10px}
+button{transition:transform .18s,background .2s}
+button:hover{transform:translateY(-2px)}
+button:active{transform:translateY(2px)}
+dialog[open],.card,.hero{animation:appear .32s ease-out}
+li:before,.good{animation:pop .38s ease-out}
+li:nth-child(2):before{animation-delay:.09s}
+li:nth-child(3):before{animation-delay:.18s}
+li:nth-child(4):before{animation-delay:.27s}
+li:nth-child(5):before{animation-delay:.36s}
+progress::-webkit-progress-value{transition:width .4s}
+
+.tag:before{content:"✦ ";color:#d57a03}
+#showHint:before,#hintTitle:before{content:"☀ ";color:#ffdf70}
+#hintTitle:before{color:#c57400}
+.lesson button:last-child:before,#guide h2:before{content:"☷ ";color:#00786a}
+#skip:after{content:" ↷"}
+form .primary:before{content:"✓ "}
+form:has(.good) .primary:before{content:""}
+.formula:has(sub){background:#e0f8ee}
+.finish{text-align:center;padding:0;overflow:hidden}
+.scene{background:radial-gradient(ellipse at bottom,#fff9d9 0%,#c7f5e6 78%);position:relative;padding:26px 0 0}
+.scene .hedge{position:relative;width:min(240px,57%);margin:auto}
+.scene span{position:absolute;font-size:clamp(18px,4vw,34px);color:#117b70;font-weight:800;animation:float 4s ease-in-out infinite alternate}
+.scene span:nth-child(1){left:13%;top:22%}
+.scene span:nth-child(2){right:13%;top:18%;animation-delay:-1s}
+.scene span:nth-child(3){left:6%;bottom:13%;animation-delay:-2s}
+.scene span:nth-child(4){right:8%;bottom:17%;animation-delay:-3s}
+.summary{padding:25px clamp(16px,5vw,48px) 36px}
+.summary h2{font-size:clamp(26px,4vw,39px)}
+.stats,.finish .actions,.trail{display:flex;justify-content:center;flex-wrap:wrap;gap:12px}
+.stats{margin:22px 0}
+.stats b{border-radius:14px;background:#dcf7ed;padding:12px 18px;color:#006458}
+.stats b+b{background:#fff0d9;color:#89430b}
+.trail{gap:6px;margin:14px auto}
+.trail span{border-radius:50%;background:#fff0d9;color:#89430b;font-weight:700;width:34px;line-height:34px;animation:pop .38s backwards}
+@keyframes appear{from{opacity:0;transform:translateY(9px)}}
+@keyframes pop{from{transform:scale(.7)}65%{transform:scale(1.06)}}
+@keyframes breathe{50%{transform:scale(1.012,.978)}}
+@keyframes blink{0%,42%,48%,100%{transform:scaleY(1)}45%{transform:scaleY(.05)}}
+@keyframes wave{0%,20%,100%{transform:rotate(0)}5%,15%{transform:rotate(22deg)}10%{transform:rotate(-7deg)}}
+@keyframes shine{50%{opacity:.4;transform:scale(.91)}}
+@keyframes rise{from{opacity:0;transform:translateY(8px)}40%{opacity:1}to{opacity:0;transform:translateY(-27px)}}
+@keyframes jump{0%,100%{transform:translateY(0)}40%{transform:translateY(-16px) rotate(-5deg)}80%{transform:scale(1.04,.94)}}
+@keyframes tilt{50%{transform:rotate(-9deg)}}
+@keyframes float{from{transform:translateY(4px) rotate(-9deg)}to{transform:translateY(-9px) rotate(7deg)}}
+@media(max-width:720px){
+.coach .hedge{width:80px}
+#feedback{padding:10px;font-size:14px}
+.hero .tag{max-width:calc(100% - 90px);min-height:40px;margin-bottom:14px}
+.art{top:-10px;width:88px}
+.stats{gap:6px;font-size:14px}.stats b{padding:10px}
+.actions .hint,.actions .primary{font-size:15px;padding-inline:6px}
+}
+@media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
 </style>
 <header><nav><div class="brand"><svg width="39" height="39" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#00786a"/><g stroke="white" stroke-width="2" fill="none" transform="translate(20 20)"><ellipse rx="15" ry="6" transform="rotate(45)"/><ellipse rx="15" ry="6" transform="rotate(-45)"/><circle r="2" fill="#ffc55e" stroke="none"/></g></svg>Химия</div><div class="meter"><span id="score"></span><progress aria-label="Решено"></progress></div></nav></header>
 <main></main>
@@ -74,28 +147,62 @@ li{grid-template-columns:32px 1fr;gap:10px}li b{grid-column:2;font-size:17px}li:
 <p id="hintText"></p>
 <div class="actions"><button class="hint" autofocus onclick="this.closest('dialog').close()">Понятно</button></div>
 </dialog>
+<template id="hedgehog">
+<svg class="hedge" viewBox="0 0 280 240" role="img" aria-label="Ёжик-химик Искра">
+<ellipse cx="137" cy="220" rx="97" ry="10" fill="#127865" opacity=".14"/>
+<g class="glints" fill="#ffb328">
+<path d="M34 34Q35 50 50 51Q35 53 34 68Q32 53 18 51Q32 50 34 34M230 21Q232 33 243 34Q232 36 230 48Q228 36 217 34Q228 33 230 21"/>
+<circle cx="57" cy="20" r="4"/><circle cx="262" cy="97" r="5"/>
+</g>
+<g class="buddy" stroke="#452d37" stroke-linecap="round" stroke-linejoin="round" stroke-width="4">
+<path fill="#81464a" d="M64 193L28 183L42 162L15 149L37 127L17 105L47 95L36 68L68 67L63 33L96 45L108 14L132 32L156 9L167 39L202 25L198 56L232 54L219 85L246 97L226 117L248 139L219 151L231 179L192 186Z"/>
+<path fill="#ac6051" stroke="none" d="M44 100L56 96L48 76L80 78L74 48L102 59L111 27L133 44L151 23L160 53L190 38L184 73L216 65L206 88L224 99Z"/>
+<ellipse cx="100" cy="209" rx="23" ry="12" fill="#af6451"/>
+<ellipse cx="174" cy="209" rx="23" ry="12" fill="#af6451"/>
+<path fill="#fff4db" d="M73 152Q53 215 137 212Q222 213 201 149"/>
+<path fill="#00aa96" d="M159 165L189 164L207 199L188 196L179 207Z"/>
+<path fill="#12bfaa" d="M73 145Q127 169 200 145L198 168Q131 196 73 165Z"/>
+<g class="head">
+<circle cx="68" cy="88" r="23" fill="#ffb08c"/><circle cx="201" cy="88" r="23" fill="#ffb08c"/>
+<path fill="#ffdda6" d="M135 80C92 34 43 82 51 125C55 158 97 169 135 169C172 169 215 159 219 125C227 82 178 34 135 80Z"/>
+<path fill="#fff4da" stroke="none" d="M70 142Q91 109 135 121Q185 109 201 142Q151 192 70 142"/>
+<g fill="#ff947d" stroke="none"><ellipse cx="75" cy="134" rx="13" ry="7"/><ellipse cx="195" cy="134" rx="13" ry="7"/></g>
+<path d="M48 98L220 98" stroke-width="10"/>
+<g stroke="#00685f" stroke-width="6" fill="#e4fffb">
+<rect x="62" y="76" rx="23" width="68" height="51"/><rect x="140" y="76" rx="23" width="68" height="51"/>
+</g>
+<g class="eyes" fill="#382734" stroke="none">
+<ellipse cx="103" cy="103" rx="10" ry="15"/><ellipse cx="167" cy="103" rx="10" ry="15"/>
+<g fill="white"><circle cx="106" cy="97" r="4"/><circle cx="170" cy="97" r="4"/></g>
+</g>
+<path class="happyEyes" d="M90 108Q101 85 114 108M155 108Q166 85 179 108" stroke-width="6" fill="none"/>
+<path d="M125 124C121 114 149 114 145 124Q135 138 125 124" fill="#452d37"/>
+<path class="smile" d="M120 140Q135 161 150 140" fill="none"/>
+<ellipse class="oops" cx="135" cy="145" rx="5" ry="6" fill="#452d37"/>
+</g>
+<g class="paw">
+<path d="M78 187Q58 200 38 165C19 140 56 127 62 156L82 165" fill="#ffdbac"/>
+<ellipse cx="47" cy="160" rx="9" ry="8" fill="#ed9980" stroke="none"/>
+</g>
+<g transform="rotate(12 224 177)">
+<path fill="#e6fffa" d="M211 125V151L182 194Q175 207 192 207H256Q272 207 265 194L237 151V125Z"/>
+<path fill="#ff9a30" stroke="none" d="M205 167Q214 162 225 169T245 169L261 196Q265 203 255 203H193Q183 203 188 196Z"/>
+<rect x="205" y="118" width="38" height="11" rx="5" fill="#79e7d5"/>
+<g fill="white" stroke="none"><circle cx="207" cy="185" r="6"/><circle cx="228" cy="192" r="4"/></g>
+<g class="bubbles" fill="#53d1bc" stroke-width="2"><circle cx="221" cy="104" r="6"/><circle cx="235" cy="86" r="4"/></g>
+</g>
+<ellipse cx="191" cy="180" rx="14" ry="16" fill="#ffdbac"/>
+</g>
+</svg>
+</template>
 <template id="hero">
 <div class="hero"><div><div class="tag">Интерактивный учебник</div><h1>Составление химических формул по валентности</h1></div>
-<svg class="art" aria-hidden="true" viewBox="0 0 300 210">
-<defs><pattern id="grid" width="19" height="19" patternUnits="userSpaceOnUse"><path d="M19 0H0V19" stroke="#b8d8cb" fill="none"/></pattern></defs>
-<ellipse cx="155" cy="112" rx="136" ry="94" fill="url(#grid)"/>
-<ellipse cx="163" cy="190" rx="94" ry="9" fill="#c6e6db"/>
-<g stroke="#19343e" stroke-width="4" stroke-linecap="round" stroke-linejoin="round">
-<g transform="rotate(12 154 120)"><path d="M130 42V84L79 163Q68 184 92 184H213Q236 184 225 163L174 84V42Z" fill="#fffef7"/>
-<path d="M111 124Q132 110 153 122T194 122L221 165Q230 180 211 180H93Q76 180 84 165Z" fill="#ffac47" stroke="none"/>
-<path d="M111 123Q132 110 153 122T194 122" fill="none" stroke-width="3"/>
-<rect x="121" y="30" width="62" height="15" rx="7" fill="#a9ecdb"/>
-<path d="M131 93L117 114M109 128L91 157" stroke="white" stroke-width="7"/>
-<path d="M179 145h12m-12 12h20m-20 12h12" stroke-width="3"/>
-<g fill="#fff5c8" stroke="none"><circle cx="130" cy="151" r="7"/><circle cx="146" cy="135" r="4"/><circle cx="159" cy="162" r="4"/></g></g>
-<g fill="#69d7ba" stroke-width="3"><circle cx="149" cy="12" r="8"/><circle cx="132" cy="36" r="5"/><circle cx="151" cy="90" r="7"/>
-<path d="M28 100L58 72L90 86M58 72L50 41"/><circle cx="28" cy="100" r="9"/><circle cx="58" cy="72" r="14"/><circle cx="90" cy="86" r="9" fill="#ffb653"/><circle cx="50" cy="41" r="8" fill="white"/>
-<path fill="#ffd265" d="M248 43Q250 65 269 65Q250 68 248 87Q245 68 227 65Q245 63 248 43Z"/>
-<path d="M42 141v20m-10-10h20m209-28v14m-7-7h14"/></g></g></svg></div>
+<div class="art"></div></div>
 </template>
 <script>
 const $=s=>document.querySelector(s), main=$('main')
-const guide=`<div class="top"><h2>Как составить формулу?</h2><span class="badge">Пример · нитрид магния</span></div>
+const mascot=$('#hedgehog').innerHTML
+const guide=`<div class="top"><h2>Как составить формулу?</h2><span class="badge">⚗ Пример · нитрид магния</span></div>
 <ol>
 <li>Запиши символы элементов. Над каждым укажи его валентность.<b><span class="atom"><small>II</small>Mg</span>　<span class="atom"><small>III</small>N</span></b></li>
 <li>Найди наименьшее общее кратное (НОК) валентностей. Это наименьшее положительное число, которое делится на обе без остатка.<b>НОК (2, 3) = 6</b></li>
@@ -169,17 +276,32 @@ function render(){
  window.scrollTo(0,0)
  if(stage==='intro'){
  main.innerHTML=$('#hero').innerHTML+'<section class="card">'+guide+'</section><div class="actions"><button class="primary" onclick="start()">Начать практику　→</button></div>'
+ $('.art').innerHTML=mascot
  return
  }
  if(stage==='pause'||stage==='done'){
- main.innerHTML=$('#hero').innerHTML+`<section class="card"><h2>${stage==='done'?'Все задания решены!':'Работа над ошибками'}</h2><p>${stage==='done'?'Практика завершена. Пропущенных заданий не осталось.':'Осталось решить заданий: '+queue.length+'. Повторяй их, пока каждое не получится.'}</p><div class="actions">${backButton}<button class="primary" onclick="${stage==='done'?'reset()':'start()'}">${stage==='done'?'Пройти ещё раз':'Повторить задания　→'}</button></div></section>`
+ const complete=stage==='done'
+ main.innerHTML=`<section class="card finish">
+ <div class="scene ${complete?'win':''}">
+ <div aria-hidden="true"><span>⚛</span><span>✦</span><span>H₂O</span><span>O₂</span></div>
+ ${mascot}</div>
+ <div class="summary">
+ <div class="tag">${complete?'Урок пройден':'Последний этап'}</div>
+ <h2>${complete?'Все задания решены!':'Работа над ошибками'}</h2>
+ <div class="stats"><b>✓ Решено ${done} из ${total}</b>${complete?'':`<b>↻ Осталось ${queue.length}</b>`}</div>
+ ${complete?'<p>Отличная работа! Мы с тобой разобрали все задания.</p>':`
+ <p>Давай вместе разберём пропущенные задания!</p>
+ <div class="trail" aria-label="Номера пропущенных заданий">${queue.map((id,i)=>`<span style="animation-delay:${i*35}ms">${id+1}</span>`).join('')}</div>
+ <p class="muted">Если станет трудно, загляни в памятку или открой подсказку.</p>`}
+ <div class="actions">${backButton}<button class="primary" onclick="${complete?'reset()':'start()'}">${complete?'↻ Пройти ещё раз':'Начать повторение →'}</button></div>
+ </div></section>`
  return
  }
  const id=queue[0],t=tasks[id]
  main.innerHTML=`<div class="top lesson">${backButton}<strong>${stage==='review'?'Работа над ошибками · осталось '+queue.length:'Задание '+(id+1)+' из '+total}</strong><button onclick="$('#guide').showModal()">Памятка</button></div>
  <form class="card"><div class="tag">${t.part?'Рабочий лист · часть '+t.part+' из 6':'Практика · индексы'}</div><h2>${t.title}</h2>
  ${t.html}
- <p role="status" id="feedback"></p>
+ <div class="coach">${mascot}<p role="status" id="feedback" class="ready">${stage==='review'?'Попробуем ещё раз вместе!':id===0?'Привет! Я Искра. Давай составим формулу!':['Если застрянешь, открой подсказку.','Сначала прочитай условие целиком.','Не спеши, я рядом!'][id%3]}</p></div>
  <div class="actions"><button type="button" id="skip" onclick="advance(false)" hidden>Пропустить</button><button type="button" class="hint" id="showHint" aria-haspopup="dialog" aria-controls="hint" onclick="$('#hint').showModal()">Подсказка</button><button class="primary">Проверить</button></div></form>`
  $('#hintText').textContent=t.hint
  const inputs=[...main.querySelectorAll('input,select')]
@@ -193,6 +315,14 @@ function render(){
  }
  })
  const message=$('#feedback')
+ function react(mood,text){
+ const coach=$('.coach')
+ coach.className='coach'
+ void coach.offsetWidth
+ coach.classList.add(mood)
+ message.className=mood==='win'?'good':''
+ message.textContent=text
+ }
  function showSkip(){
  $('#skip').hidden=state.tries<3||(stage==='review'&&queue.length===1)
  }
@@ -203,13 +333,13 @@ function render(){
  if(correct)return render()
  const values=inputs.map(i=>i.type==='checkbox'?i.checked:i.value.trim())
  if(values.includes('')||values.every(v=>v===false)){
- message.textContent='Заполни все поля или отметь варианты ответа.'
+ react('retry','Заполни все поля или отметь варианты ответа.')
  return
  }
  if(!values.every((v,i)=>String(v)===String(t.answer[i]))){
  state.tries++
  save()
- message.textContent='Пока неверно. Попробуй ещё раз. Попыток: '+state.tries
+ react('retry','Пока неверно. '+(state.tries===2?'Попробуй подсказку.':'Давай ещё раз!')+' Попыток: '+state.tries)
  showSkip()
  return
  }
@@ -224,8 +354,7 @@ function render(){
  sub.textContent=i.value.trim()==='1'?'':i.value.trim()
  i.replaceWith(sub)
  })
- message.className='good'
- message.textContent='Верно!'
+ react('win',['✦ Верно! Так держать!','✓ Отлично получилось!','★ Всё правильно!'][id%3])
  $('#skip').hidden=true
  $('#showHint').hidden=true
  $('.primary').textContent='Дальше　→'
