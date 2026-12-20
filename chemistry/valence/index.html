@@ -138,8 +138,72 @@ form:has(.good) .primary:before{content:""}
 .actions .hint,.actions .primary{font-size:15px;padding-inline:6px}
 }
 @media(prefers-reduced-motion:reduce){*,*:before,*:after{animation:none!important;transition:none!important}}
+body{background:linear-gradient(#bce4f7,#eaf9ff 64%,#c5e9f1) fixed;color:#143450}
+header{background:#123855;color:white;border:0;position:relative;z-index:1}
+nav{height:70px}
+.brand svg{transform:rotate(-9deg)}
+progress::-webkit-progress-value{background:#3ddfc0}
+.lights{position:absolute;top:100%;width:100%;height:28px;overflow:hidden;display:flex;justify-content:center}
+.lights svg{flex:none;width:180px;height:28px}
+.lights circle{animation:twinkle 2s ease-in-out infinite;filter:drop-shadow(0 0 3px #fff)}
+.lights circle:nth-child(odd){animation-delay:-1s}
+main{padding-top:42px}
+.winter{position:fixed;inset:0;z-index:-1;overflow:hidden;pointer-events:none}
+.winter i{position:absolute;top:-40px;left:var(--x);color:white;font-style:normal;animation:fall var(--speed) linear infinite;animation-delay:var(--delay)}
+.woods{position:absolute;bottom:0;width:100%;height:200px}
+.hero .tag{color:#9a2346}
+.hero .tag:before{content:"❄ ";color:#12689b;font-size:20px}
+.card,dialog{border-color:#bedce9;box-shadow:0 5px 0 #588faa24}
+.formula{background:#edf8ff}
+.scene{background:radial-gradient(ellipse at bottom,#fff 0%,#b7e3ff 85%)}
+.scene .friends{position:absolute;bottom:0;width:26%;max-width:162px}
+.scene .friends:first-of-type{left:4%}
+.scene .friends:last-of-type{right:4%}
+.scene .friends .hedge{width:100%}
+.scene span:nth-child(3),.scene span:nth-child(4){display:none}
+.tassel,.fin,.stick,.scarf,.hat{transform-box:fill-box;transform-origin:center}
+.hat{animation:nod 5s infinite;transform-origin:bottom}
+.tassel{animation:bob 1.8s ease-in-out infinite}
+.fin,.stick{transform-origin:right bottom;animation:hello 3.2s ease-in-out infinite}
+.scarf{transform-origin:top left;animation:flutter 2s ease-in-out infinite}
+.win .paw,.win .fin,.win .stick{animation:hello .6s 3}
+.win .penguin .buddy{animation:dance .75s 2}
+.win .snowman .buddy{animation:jump .65s 2}
+.retry .buddy{animation:shake .5s}
+form:focus-within .coach:not(.retry,.win) .head{transform:rotate(-5deg)}
+main:has(.success){padding-bottom:140px}
+main:has(.success) form{animation:none}
+.success{position:fixed;bottom:max(16px,env(safe-area-inset-bottom));left:0;right:0;margin:auto;z-index:5;width:min(500px,94vw);background:#e1fff1;color:#075745;border:2px solid #68d7ad;border-radius:24px;box-shadow:0 8px 30px #14345035;display:flex;align-items:center;gap:12px;padding:12px 16px;animation:slideUp .46s cubic-bezier(.2,.95,.3,1.15)}
+.success .hedge{width:76px;flex:none}
+.success b{font-size:20px;display:block}
+.success small{display:block;line-height:1.25}
+.success button{margin-left:auto;white-space:nowrap}
+
+.success i{position:absolute;bottom:80%;pointer-events:none;animation:burst 1.3s ease-out both;color:#dd3655;font-style:normal;font-size:23px}
+.success i:nth-of-type(even){color:#ed9700}
+@keyframes slideUp{from{transform:translateY(150%)}}
+@keyframes burst{from{opacity:0}25%{opacity:1}to{opacity:0;transform:translateY(-115px) rotate(160deg)}}
+@keyframes twinkle{50%{opacity:.55}}
+@keyframes fall{to{transform:translate(40px,calc(100vh + 80px)) rotate(225deg)}}
+@keyframes nod{55%,75%{transform:rotate(0)}65%{transform:rotate(6deg)}}
+@keyframes bob{50%{transform:translateY(5px)}}
+@keyframes hello{0%,50%,100%{transform:rotate(0)}12%,36%{transform:rotate(24deg)}24%{transform:rotate(-8deg)}}
+@keyframes flutter{50%{transform:rotate(-12deg)}}
+@keyframes shake{25%{transform:rotate(-6deg)}75%{transform:rotate(6deg)}}
+@keyframes dance{30%{transform:translateY(-10px) rotate(12deg)}70%{transform:translateY(-10px) rotate(-12deg)}}
+@media(max-width:540px){
+.success{gap:7px;padding:12px 9px}
+.success .hedge{width:52px}
+.success b{font-size:16px}
+.success small{font-size:13px}
+.success button{padding:12px 10px;font-size:14px}
+.hero .tag{font-size:11px;line-height:1.2}
+.woods{height:120px}
+}
+@media(prefers-reduced-motion:reduce){.success i{display:none}.winter i{top:var(--x)}}
 </style>
-<header><nav><div class="brand"><svg width="39" height="39" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#00786a"/><g stroke="white" stroke-width="2" fill="none" transform="translate(20 20)"><ellipse rx="15" ry="6" transform="rotate(45)"/><ellipse rx="15" ry="6" transform="rotate(-45)"/><circle r="2" fill="#ffc55e" stroke="none"/></g></svg>Химия</div><div class="meter"><span id="score"></span><progress aria-label="Решено"></progress></div></nav></header>
+<div class="winter" aria-hidden="true"></div>
+<header><div class="lights" aria-hidden="true"></div><nav><div class="brand"><svg width="39" height="39" viewBox="0 0 40 40"><rect width="40" height="40" rx="12" fill="#00786a"/><g stroke="white" stroke-width="2" fill="none" transform="translate(20 20)"><ellipse rx="15" ry="6" transform="rotate(45)"/><ellipse rx="15" ry="6" transform="rotate(-45)"/><circle r="2" fill="#ffc55e" stroke="none"/></g></svg>Химия</div><div class="meter"><span id="score"></span><progress aria-label="Решено"></progress></div></nav></header>
 <main></main>
 <dialog id="guide"><div class="top"><h2>Памятка</h2><button onclick="this.closest('dialog').close()">Закрыть</button></div><div id="reference"></div></dialog>
 <dialog id="hint" aria-labelledby="hintTitle" aria-describedby="hintText">
@@ -148,7 +212,7 @@ form:has(.good) .primary:before{content:""}
 <div class="actions"><button class="hint" autofocus onclick="this.closest('dialog').close()">Понятно</button></div>
 </dialog>
 <template id="hedgehog">
-<svg class="hedge" viewBox="0 0 280 240" role="img" aria-label="Ёжик-химик Искра">
+<svg class="hedge" viewBox="0 -28 280 268" role="img" aria-label="Ёжик-химик Искра">
 <ellipse cx="137" cy="220" rx="97" ry="10" fill="#127865" opacity=".14"/>
 <g class="glints" fill="#ffb328">
 <path d="M34 34Q35 50 50 51Q35 53 34 68Q32 53 18 51Q32 50 34 34M230 21Q232 33 243 34Q232 36 230 48Q228 36 217 34Q228 33 230 21"/>
@@ -180,6 +244,11 @@ form:has(.good) .primary:before{content:""}
 <path class="smile" d="M120 140Q135 161 150 140" fill="none"/>
 <ellipse class="oops" cx="135" cy="145" rx="5" ry="6" fill="#452d37"/>
 </g>
+<g class="hat" stroke="#452d37" stroke-width="4">
+<path fill="#ed3252" d="M71 48Q116 -47 202 0L236 43L189 27L190 48Z"/>
+<rect x="62" y="38" rx="14" width="141" height="27" fill="#fff"/>
+<circle class="tassel" cx="231" cy="41" r="17" fill="white"/>
+</g>
 <g class="paw">
 <path d="M78 187Q58 200 38 165C19 140 56 127 62 156L82 165" fill="#ffdbac"/>
 <ellipse cx="47" cy="160" rx="9" ry="8" fill="#ed9980" stroke="none"/>
@@ -196,12 +265,56 @@ form:has(.good) .primary:before{content:""}
 </svg>
 </template>
 <template id="hero">
-<div class="hero"><div><div class="tag">Интерактивный учебник</div><h1>Составление химических формул по валентности</h1></div>
+<div class="hero"><div><div class="tag">Новогодняя лаборатория</div><h1>Составление химических формул по валентности</h1></div>
 <div class="art"></div></div>
 </template>
 <script>
 const $=s=>document.querySelector(s), main=$('main')
 const mascot=$('#hedgehog').innerHTML
+const forest=$('.winter')
+$('.lights').innerHTML=`<svg viewBox="0 0 180 28"><path d="M0 0Q90 30 180 0" fill="none" stroke="#123855" stroke-width="3"/>
+<circle cx="22" cy="10" r="6" fill="#ec4164"/><circle cx="67" cy="18" r="6" fill="#ffbd22"/><circle cx="113" cy="18" r="6" fill="#00ae99"/><circle cx="158" cy="10" r="6" fill="#9473ed"/></svg>`.repeat(14)
+forest.innerHTML=`<svg class="woods" xmlns="http://www.w3.org/2000/svg">
+<defs><pattern id="pine" width="220" height="200" patternUnits="userSpaceOnUse">
+<path d="M25 190L81 70L142 190M110 190L169 10L230 190" fill="#86bed2"/>
+<path d="M-23 185L11 121H-8L32 40L72 121H55L91 185M94 195L128 140H111L145 66L179 140H162L196 195" fill="#368994"/>
+<path d="M11 83L32 40L53 83L31 75M127 105L145 66L163 105L146 98" fill="white"/>
+<path d="M0 170Q55 145 110 170T220 170V200H0Z" fill="#f4fdff"/></pattern></defs>
+<rect width="100%" height="100%" fill="url(#pine)"/></svg>`
+for(let i=0;i<46;i++){
+ const snow=document.createElement('i')
+ snow.textContent=i%4?'•':'❄'
+ snow.style.cssText=`--x:${(i*37)%100}%;--speed:${9+i%11}s;--delay:-${(i*3.6)%17}s;font-size:${12+i%14}px`
+ forest.append(snow)
+}
+function friend(penguin){
+ const name=penguin?'Пингвин Плюх':'Снеговик Снежок'
+ return `<svg class="hedge ${penguin?'penguin':'snowman'}" viewBox="0 0 280 240" role="img" aria-label="${name}">
+ <ellipse cx="140" cy="221" rx="93" ry="11" fill="#176080" opacity=".16"/>
+ <g class="buddy" stroke="#173452" stroke-width="5" stroke-linejoin="round" stroke-linecap="round">
+ ${penguin?`<g fill="#ffb231"><ellipse cx="104" cy="210" rx="33" ry="13"/><ellipse cx="176" cy="210" rx="33" ry="13"/></g>
+ <g fill="#24486b"><path class="fin" d="M90 118Q6 61 25 112Q39 155 86 173Z"/><path d="M198 118Q279 193 218 182L183 153Z"/>
+ <rect x="64" y="35" width="152" height="177" rx="74"/></g>
+ <ellipse cx="140" cy="163" rx="54" ry="43" fill="#fff" stroke="none"/>`:
+ `<g fill="none" stroke="#753e37" stroke-width="9"><path class="stick" d="M95 162L36 110M57 129L26 134M57 129L56 98"/><path d="M186 160L245 134M225 143L232 115"/></g>
+ <ellipse cx="140" cy="170" rx="78" ry="52" fill="#fff"/><circle cx="137" cy="176" r="5"/><circle cx="137" cy="197" r="5"/>`}
+ <path class="scarf" fill="#ef395e" d="M164 142L229 167L206 173L209 191L159 151Z"/>
+ <path fill="#ff4761" d="M73 131Q140 151 207 131L201 153Q140 171 79 153Z"/>
+ <g class="head">
+ ${penguin?`<path fill="white" stroke="none" d="M140 80C105 29 43 108 99 133Q140 149 181 133C237 108 175 29 140 80Z"/>`:
+ `<ellipse cx="140" cy="93" rx="69" ry="55" fill="white"/>`}
+ <g class="hat"><path d="M74 64Q89 -6 166 18Q197 20 206 64Z" fill="${penguin?'#ffb321':'#17b9a6'}"/>
+ <circle class="tassel" cx="150" cy="13" r="14" fill="white"/>
+ <rect x="67" y="45" width="146" height="23" rx="11" fill="${penguin?'#ffce51':'#61e2c5'}"/></g>
+ <g fill="#ff978e" stroke="none"><ellipse cx="93" cy="114" rx="13" ry="7"/><ellipse cx="187" cy="114" rx="13" ry="7"/></g>
+ <g class="eyes" fill="#173452"><ellipse cx="112" cy="96" rx="7" ry="11"/><ellipse cx="168" cy="96" rx="7" ry="11"/><path d="M114 91h1M170 91h1" stroke="white"/></g>
+ <path class="happyEyes" d="M101 101Q112 82 123 101M157 101Q168 82 179 101" fill="none"/>
+ <path fill="#ffa51f" d="${penguin?'M123 113Q141 96 157 113L140 126Z':'M132 107L171 116L132 120Z'}"/>
+ <path class="smile" d="M128 130Q140 140 152 130" fill="none"/>
+ <circle class="oops" cx="140" cy="131" r="4"/>
+ </g></g></svg>`
+}
+const pals=[mascot,friend(true),friend(false)]
 const guide=`<div class="top"><h2>Как составить формулу?</h2><span class="badge">⚗ Пример · нитрид магния</span></div>
 <ol>
 <li>Запиши символы элементов. Над каждым укажи его валентность.<b><span class="atom"><small>II</small>Mg</span>　<span class="atom"><small>III</small>N</span></b></li>
@@ -283,8 +396,8 @@ function render(){
  const complete=stage==='done'
  main.innerHTML=`<section class="card finish">
  <div class="scene ${complete?'win':''}">
- <div aria-hidden="true"><span>⚛</span><span>✦</span><span>H₂O</span><span>O₂</span></div>
- ${mascot}</div>
+ <div aria-hidden="true"><span>❄</span><span>✦</span></div>
+ <aside class="friends">${pals[1]}</aside>${mascot}<aside class="friends">${pals[2]}</aside></div>
  <div class="summary">
  <div class="tag">${complete?'Урок пройден':'Последний этап'}</div>
  <h2>${complete?'Все задания решены!':'Работа над ошибками'}</h2>
@@ -301,7 +414,7 @@ function render(){
  main.innerHTML=`<div class="top lesson">${backButton}<strong>${stage==='review'?'Работа над ошибками · осталось '+queue.length:'Задание '+(id+1)+' из '+total}</strong><button onclick="$('#guide').showModal()">Памятка</button></div>
  <form class="card"><div class="tag">${t.part?'Рабочий лист · часть '+t.part+' из 6':'Практика · индексы'}</div><h2>${t.title}</h2>
  ${t.html}
- <div class="coach">${mascot}<p role="status" id="feedback" class="ready">${stage==='review'?'Попробуем ещё раз вместе!':id===0?'Привет! Я Искра. Давай составим формулу!':['Если застрянешь, открой подсказку.','Сначала прочитай условие целиком.','Не спеши, я рядом!'][id%3]}</p></div>
+ <div class="coach">${pals[id%3]}<p role="status" id="feedback" class="ready">${stage==='review'?'Попробуем ещё раз вместе!':id<3?['Привет! Я Искра. Давай составим формулу!','Я Плюх! Давай найдём индексы.','Я Снежок! Если нужна помощь, открой подсказку.'][id]:['Если застрянешь, открой подсказку.','Сначала прочитай условие целиком.','Не спеши, я рядом!'][id%3]}</p></div>
  <div class="actions"><button type="button" id="skip" onclick="advance(false)" hidden>Пропустить</button><button type="button" class="hint" id="showHint" aria-haspopup="dialog" aria-controls="hint" onclick="$('#hint').showModal()">Подсказка</button><button class="primary">Проверить</button></div></form>`
  $('#hintText').textContent=t.hint
  const inputs=[...main.querySelectorAll('input,select')]
@@ -354,11 +467,27 @@ function render(){
  sub.textContent=i.value.trim()==='1'?'':i.value.trim()
  i.replaceWith(sub)
  })
- react('win',['✦ Верно! Так держать!','✓ Отлично получилось!','★ Всё правильно!'][id%3])
+ react('win',['Так держать!','Отлично получилось!','Здорово!'][id%3])
  $('#skip').hidden=true
  $('#showHint').hidden=true
- $('.primary').textContent='Дальше　→'
- $('.primary').focus()
+ const next=$('.primary')
+ next.type='button'
+ next.textContent='Дальше →'
+ next.onclick=render
+ const success=document.createElement('div')
+ success.className='success win'
+ success.innerHTML=`${pals[(id+1)%3]}<div role="status"><b>✓ Верно!</b><small>Решено ${done+1} из ${total}</small></div>`
+ for(let i=0;i<9;i++){
+ const star=document.createElement('i')
+ star.setAttribute('aria-hidden','true')
+ star.textContent=i%2?'✦':'❄'
+ star.style.left=(5+i*11)+'%'
+ star.style.animationDelay=(i%3)*.12+'s'
+ success.append(star)
+ }
+ success.append(next)
+ main.append(success)
+ next.focus({preventScroll:true})
  }
 }
 function start(){
